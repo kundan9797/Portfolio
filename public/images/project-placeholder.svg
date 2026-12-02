@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#F2F2F2"/>
+  <rect x="80" y="68" width="1040" height="614" rx="22" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2" stroke-dasharray="10 10"/>
+  <rect x="490" y="260" width="220" height="130" rx="16" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="2"/>
+  <path d="M560 325H640M600 285V365" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
+  <text x="600" y="450" text-anchor="middle" fill="#171717" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="0.08em">PROJECT SLOT PLACEHOLDER</text>
+  <text x="600" y="484" text-anchor="middle" fill="#6B6B6B" font-family="system-ui, sans-serif" font-size="16">Replace in src/data/portfolio.ts with your project image</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#EBEBEB"/>
+  <rect x="96" y="72" width="1008" height="606" rx="22" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="2"/>
+  <!-- Minimalist link shortener wireframe -->
+  <rect x="180" y="160" width="420" height="36" rx="8" fill="#171717" fill-opacity="0.1"/>
+  <rect x="180" y="228" width="840" height="84" rx="42" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="2"/>
+  <rect x="836" y="242" width="168" height="56" rx="28" fill="#171717"/>
+  <text x="920" y="276" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="600">SHORTEN</text>
+  <text x="220" y="276" fill="#737373" font-family="monospace" font-size="18">https://example.com/long-destination-url</text>
+  <!-- Output link rows -->
+  <rect x="180" y="354" width="840" height="72" rx="14" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="212" y="381" width="220" height="18" rx="4" fill="#171717" fill-opacity="0.8"/>
+  <circle cx="964" cy="390" r="14" fill="#22C55E" fill-opacity="0.2"/>
+  <circle cx="964" cy="390" r="5" fill="#22C55E"/>
+  <rect x="180" y="446" width="840" height="72" rx="14" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="212" y="473" width="260" height="18" rx="4" fill="#171717" fill-opacity="0.45"/>
+  <text x="600" y="616" text-anchor="middle" fill="#6B6B6B" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.12em">SHORT-URL WEBSITE — SCREENSHOT PLACEHOLDER</text>
+</svg>

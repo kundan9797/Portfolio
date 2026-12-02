@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#EAEAEA"/>
+  <rect x="72" y="64" width="1056" height="622" rx="22" fill="#FFFFFF" stroke="#D4D4D4" stroke-width="2"/>
+  <!-- Architecture Flow: MPU6050 -> ESP32 -> Bluetooth HID -> Cursor -->
+  <rect x="132" y="236" width="220" height="168" rx="18" fill="#171717"/>
+  <text x="242" y="308" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="700">MPU6050</text>
+  <text x="242" y="340" text-anchor="middle" fill="#A3A3A3" font-family="monospace" font-size="14">6-Axis Motion Sensor</text>
+  <path d="M368 320H474" stroke="#171717" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="490" y="216" width="230" height="208" rx="20" fill="#F5F5F5" stroke="#171717" stroke-width="2.5"/>
+  <text x="605" y="306" text-anchor="middle" fill="#171717" font-family="system-ui, sans-serif" font-size="24" font-weight="800">ESP32</text>
+  <text x="605" y="340" text-anchor="middle" fill="#525252" font-family="monospace" font-size="14">Gesture Processing</text>
+  <rect x="536" y="366" width="138" height="28" rx="14" fill="#22C55E" fill-opacity="0.16"/>
+  <text x="605" y="385" text-anchor="middle" fill="#15803D" font-family="monospace" font-size="12" font-weight="700">BLUETOOTH HID</text>
+  <path d="M736 320H842" stroke="#171717" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="858" y="236" width="210" height="168" rx="18" fill="#171717"/>
+  <text x="963" y="308" text-anchor="middle" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="22" font-weight="700">CURSOR</text>
+  <text x="963" y="340" text-anchor="middle" fill="#A3A3A3" font-family="monospace" font-size="14">Wireless Input Control</text>
+  <text x="600" y="584" text-anchor="middle" fill="#525252" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.12em">AIR MOUSE PROTOTYPE — ESP32 • MPU6050 • BLE HID (2026)</text>
+</svg>
