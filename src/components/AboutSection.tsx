@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, GraduationCap, MapPin, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionHeader } from "./SectionHeader";
@@ -141,7 +141,7 @@ export function AboutSection() {
                       setActiveSkillId(category.id);
                     }
                   }}
-                  className="border-b border-[var(--border-light)] transition-colors duration-300"
+                  className="border-b border-[var(--border-light)]"
                 >
                   <button
                     type="button"
@@ -150,74 +150,106 @@ export function AboutSection() {
                     onClick={() =>
                       setActiveSkillId(isOpen ? "" : category.id)
                     }
-                    className={`w-full text-left transition-colors duration-300 px-4 sm:px-8 py-6 sm:py-8 ${
+                    className={`w-full text-left px-4 sm:px-8 py-6 md:py-0 md:h-[156px] flex flex-col justify-center overflow-hidden transition-colors duration-200 ${
                       isOpen
                         ? "bg-[var(--text-primary)] text-[var(--text-on-dark)]"
                         : "bg-transparent text-[var(--text-primary)] hover:bg-[var(--bg-surface)]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="font-display text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-[-0.02em]">
-                        {category.title}
-                      </span>
-
-                      <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${
-                          isOpen
-                            ? "bg-white/10 text-white"
-                            : "text-[var(--text-primary)]"
-                        }`}
-                        aria-hidden="true"
-                      >
+                    {/* Desktop fixed-height layout (zero vertical shift -> zero hover flutter) */}
+                    <div className="hidden md:grid md:grid-cols-12 md:items-center md:gap-6 w-full">
+                      <div className="md:col-span-6 pr-2">
+                        <span className="block font-display text-2xl lg:text-3xl font-bold uppercase tracking-[-0.02em]">
+                          {category.title}
+                        </span>
                         {isOpen ? (
-                          <X className="h-5 w-5" />
+                          <p className="mt-2 text-xs lg:text-sm leading-relaxed text-[var(--text-on-dark-muted)] line-clamp-2">
+                            {category.summary}
+                          </p>
                         ) : (
-                          <ArrowUpRight className="h-5 w-5" />
+                          <p className="mt-1.5 font-mono text-xs text-[var(--text-muted)]">
+                            {category.previewTag}
+                          </p>
                         )}
-                      </span>
+                      </div>
+
+                      <div className="md:col-span-5">
+                        {isOpen ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {category.skills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="font-mono text-xs text-[var(--text-muted)]">
+                            Hover to inspect {category.skills.length} skills
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="md:col-span-1 flex justify-end">
+                        <span
+                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                            isOpen
+                              ? "bg-white/10 text-white"
+                              : "text-[var(--text-primary)]"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {isOpen ? (
+                            <X className="h-5 w-5" />
+                          ) : (
+                            <ArrowUpRight className="h-5 w-5" />
+                          )}
+                        </span>
+                      </div>
                     </div>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: EASE_EXPO }}
-                          className="overflow-hidden"
+                    {/* Mobile tap-to-expand layout (<768px) */}
+                    <div className="md:hidden w-full">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="font-display text-xl font-bold uppercase tracking-[-0.02em]">
+                          {category.title}
+                        </span>
+                        <span
+                          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                            isOpen
+                              ? "bg-white/10 text-white"
+                              : "text-[var(--text-primary)]"
+                          }`}
+                          aria-hidden="true"
                         >
-                          <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
-                            <div className="md:col-span-7">
-                              <p className="text-sm sm:text-base leading-relaxed text-[var(--text-on-dark-muted)] max-w-xl">
-                                {category.summary}
-                              </p>
-                              <div className="mt-4 flex flex-wrap gap-2">
-                                {category.skills.map((skill) => (
-                                  <span
-                                    key={skill}
-                                    className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white"
-                                  >
-                                    {skill}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
+                          {isOpen ? (
+                            <X className="h-4 w-4" />
+                          ) : (
+                            <ArrowUpRight className="h-4 w-4" />
+                          )}
+                        </span>
+                      </div>
 
-                            {/* Floating tilted preview tag matching reference frame 00:10 */}
-                            <div className="md:col-span-5 flex md:justify-end">
-                              <div className="inline-flex rotate-[-2deg] flex-col rounded-xl border border-white/15 bg-[#2A2A2A] px-5 py-4 shadow-lg">
-                                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-on-dark-muted)]">
-                                  Category Focus
-                                </span>
-                                <span className="mt-1 font-display text-base font-bold text-white">
-                                  {category.previewTag}
-                                </span>
-                              </div>
-                            </div>
+                      {isOpen && (
+                        <div className="mt-4 space-y-3">
+                          <p className="text-sm leading-relaxed text-[var(--text-on-dark-muted)]">
+                            {category.summary}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {category.skills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-xs font-medium text-white"
+                              >
+                                {skill}
+                              </span>
+                            ))}
                           </div>
-                        </motion.div>
+                        </div>
                       )}
-                    </AnimatePresence>
+                    </div>
                   </button>
                 </div>
               );
