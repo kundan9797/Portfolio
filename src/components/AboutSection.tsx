@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, GraduationCap, MapPin, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
@@ -10,11 +10,24 @@ import { EASE_EXPO } from "./MotionProvider";
 /**
  * About & Skills Section:
  * 1. Editorial Bio, Education card (GHRCEM Pune, CGPA 8.8/10), Languages & Interests
- * 2. Reference-style `/SERVICE` dark-inverting interactive accordion for grouped skills
+ * 2. Reference-style `/SERVICE` dark-inverting interactive skills rows:
+ *    - Desktop (mouse/trackpad, >=1024px): expands smoothly on cursor hover
+ *    - Phone & Tablet (touch or <1024px): expands on click/tap
  */
 export function AboutSection() {
   const { about } = portfolioData;
   const [activeSkillId, setActiveSkillId] = useState<string>("");
+  const [canHover, setCanHover] = useState<boolean>(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
+    );
+    const update = () => setCanHover(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <>
@@ -129,7 +142,9 @@ export function AboutSection() {
 
           <div
             className="border-t border-[var(--border-light)]"
-            onMouseLeave={() => setActiveSkillId("")}
+            onMouseLeave={() => {
+              if (canHover) setActiveSkillId("");
+            }}
           >
             {about.skillCategories.map((category) => {
               const isOpen = activeSkillId === category.id;
@@ -137,7 +152,7 @@ export function AboutSection() {
                 <div
                   key={category.id}
                   onPointerEnter={(e) => {
-                    if (e.pointerType !== "touch") {
+                    if (canHover && e.pointerType === "mouse") {
                       setActiveSkillId(category.id);
                     }
                   }}
@@ -146,7 +161,6 @@ export function AboutSection() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    onFocus={() => setActiveSkillId(category.id)}
                     onClick={() =>
                       setActiveSkillId(isOpen ? "" : category.id)
                     }
@@ -187,7 +201,8 @@ export function AboutSection() {
                           </div>
                         ) : (
                           <span className="font-mono text-xs text-[var(--text-muted)]">
-                            Hover to inspect {category.skills.length} skills
+                            {canHover ? "Hover" : "Click"} to inspect{" "}
+                            {category.skills.length} skills
                           </span>
                         )}
                       </div>

@@ -48,11 +48,12 @@ export function ExperienceSection() {
                   delay: idx * 0.08,
                   ease: EASE_EXPO,
                 }}
-                onMouseEnter={() => setHoveredId(item.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onFocus={() => setHoveredId(item.id)}
-                onBlur={() => setHoveredId(null)}
-                tabIndex={0}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") setHoveredId(item.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") setHoveredId(null);
+                }}
                 className={`relative border-b border-[var(--border-dark)] py-7 sm:py-9 transition-opacity duration-300 ${
                   isDimmed ? "opacity-45" : "opacity-100"
                 }`}
